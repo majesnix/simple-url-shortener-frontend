@@ -1,6 +1,6 @@
 {
   "name": "simple-url-shortener",
-  "version": "2.1.1",
+  "version": "2.2.0",
   "description": "Frontend for the Simple Url Shortener",
   "scripts": {
     "start": "vite",

@@ -17,6 +17,12 @@ Both values are baked into the bundle at build time.
 
 For local development put them in a `.env.local` file.
 
+The Docker image also reads one variable at runtime:
+
+| Variable  | Default               | Purpose                                                            |
+|-----------|-----------------------|--------------------------------------------------------------------|
+| `API_URL` | `VITE_API` at build   | Where nginx reaches the API, e.g. `http://backend:8080` internally |
+
 ### Development
 
 Requires Node 24 (see `.tool-versions`) and Yarn 1.
@@ -49,4 +55,6 @@ variables, falling back to secrets of the same name.
 
 - `/` shorten a link
 - `/terms` terms of use
-- `/<short>` resolves the short link through the API and redirects
+- `/<short>` nginx asks the API (`$API_URL/r/<short>`) and passes on its `302`.
+  One-time, expired and unknown links, and any API failure, load the web app
+  instead, which resolves the link in the browser
