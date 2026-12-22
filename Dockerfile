@@ -15,7 +15,7 @@ COPY . .
 RUN yarn build
 
 # stage 2 - build final image
-FROM nginx:1.29-alpine
+FROM nginx:1.30-alpine
 
 ARG VERSION
 
