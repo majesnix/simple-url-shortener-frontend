@@ -77,21 +77,25 @@ const InputUrl = () => {
         {import.meta.env.VITE_BASE}
       </h1>
       <p class="text-text-3 text-sm mb-8 mt-1 tracking-wide">makes links short.</p>
-      <form class="flex items-center gap-3" onSubmit={onSubmit}>
+      <form
+        class="flex w-full max-w-sm flex-col gap-3 px-6 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:px-0"
+        onSubmit={onSubmit}
+      >
+        {/* 16px text on phones: iOS Safari zooms in when a field with smaller text gets focus. */}
         <input
           ref={input}
           id="input"
           type="text"
           inputmode="url"
           aria-label="URL to shorten"
-          class="h-10 w-80 bg-surface-2 border border-white/8 rounded-md px-4 text-text-1 text-sm placeholder:text-text-3 focus:outline-none focus:ring-2 focus:ring-accent/35 focus:border-transparent transition-all"
+          class="h-10 w-full sm:w-80 bg-surface-2 border border-white/8 rounded-md px-4 text-text-1 text-base sm:text-sm placeholder:text-text-3 focus:outline-none focus:ring-2 focus:ring-accent/35 focus:border-transparent transition-all"
           value={url()}
           onInput={(e) => setUrl(e.currentTarget.value)}
         />
         <div class="relative">
           <select
             aria-label="Expiry"
-            class="appearance-none h-10 bg-surface-2 border border-white/8 rounded-md pl-3 pr-8 text-text-2 text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/35 focus:border-transparent transition-all"
+            class="appearance-none h-10 w-full sm:w-auto bg-surface-2 border border-white/8 rounded-md pl-4 sm:pl-3 pr-8 text-text-2 text-base sm:text-sm cursor-pointer focus:outline-none focus:ring-2 focus:ring-accent/35 focus:border-transparent transition-all"
             onChange={(e) => setExpiry(e.currentTarget.value)}
           >
             {EXPIRY_OPTIONS.map((opt) => (
